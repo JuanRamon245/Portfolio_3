@@ -1,6 +1,7 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, ElementRef, Inject, Input, PLATFORM_ID, signal } from '@angular/core';
+import { Component, ElementRef, Inject, Input, PLATFORM_ID, inject, signal } from '@angular/core';
 import { Proyectos } from '../models/proyectos/proyectos';
+import { VisorService } from '../visor/visor.service';
 
 @Component({
   selector: 'app-carrusel-proyectos',
@@ -24,9 +25,16 @@ export class CarruselProyectos {
 
   public efectoDireccion = signal<string>('');
 
+  private readonly visor = inject(VisorService);
+
+  verCapturas() {
+    const proyecto = this.proyectos[this.currentIndex()];
+    this.visor.abrirImagenes(proyecto.imagenes ?? [], proyecto.titulo);
+  }
+
   constructor(
     private el: ElementRef,
-    @Inject(PLATFORM_ID) private platformId: object
+    @Inject(PLATFORM_ID) private platformId: object,
   ) {}
 
   ngAfterViewInit() {
@@ -47,8 +55,8 @@ export class CarruselProyectos {
         },
         {
           threshold: [0.05, 0.15],
-          rootMargin: '0px'
-        }
+          rootMargin: '0px',
+        },
       );
       this.observer.observe(this.el.nativeElement);
     }
@@ -61,7 +69,7 @@ export class CarruselProyectos {
   siguiente() {
     if (this.efectoDireccion()) return;
 
-    this.currentIndex.update(i => (i === this.proyectos.length - 1 ? 0 : i + 1));
+    this.currentIndex.update((i) => (i === this.proyectos.length - 1 ? 0 : i + 1));
     this.dispararAnimacion('deslizar-der');
 
     this.animandoDer.set(true);
@@ -71,7 +79,7 @@ export class CarruselProyectos {
   anterior() {
     if (this.efectoDireccion()) return;
 
-    this.currentIndex.update(i => (i === 0 ? this.proyectos.length - 1 : i - 1));
+    this.currentIndex.update((i) => (i === 0 ? this.proyectos.length - 1 : i - 1));
     this.dispararAnimacion('deslizar-izq');
 
     this.animandoIzq.set(true);
@@ -82,7 +90,7 @@ export class CarruselProyectos {
     if (this.efectoDireccion() || this.currentIndex() === index) return;
     const direccion = index > this.currentIndex() ? 'deslizar-der' : 'deslizar-izq';
     this.dispararAnimacion(direccion);
-    
+
     this.currentIndex.set(index);
   }
 

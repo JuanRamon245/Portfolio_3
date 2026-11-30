@@ -1,10 +1,12 @@
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { Component, ElementRef, Inject, PLATFORM_ID, signal } from '@angular/core';
 import { SeccionTecnologias } from '../../shared/models/seccion-tecnologias/seccion-tecnologias';
 
+const ICONO = (slug: string) => `https://cdn.simpleicons.org/${slug}`;
+
 @Component({
   selector: 'app-tecnologies',
-  imports: [CommonModule],
+  imports: [],
   standalone: true,
   templateUrl: './tecnologies.html',
   styleUrl: './tecnologies.scss',
@@ -21,89 +23,83 @@ export class Tecnologies {
 
   public secciones: SeccionTecnologias[] = [
     {
-      nombre: 'Frontend Web',
+      nombre: 'Frontend',
       iconoClase: 'html',
       tecnologias: [
-        { nombre: 'Angular', iconoClase: 'logos/angularLogo.png', nivel: 'Avanzado', tamano: 80 },
-        { nombre: 'TypeScript', iconoClase: 'logos/typescritptLogo.png', nivel: 'Avanzado', tamano: 120 },
-        { nombre: 'JavaScript', iconoClase: 'logos/javascriptLogo.png', nivel: 'Avanzado', tamano: 70 },
-        { nombre: 'SCSS', iconoClase: 'logos/cssLogo.png', nivel: 'Avanzado', tamano: 70 },
-        { nombre: 'HTML', iconoClase: 'logos/htmlLogo.png', nivel: 'Avanzado', tamano: 70 },
-        { nombre: 'Unity', iconoClase: 'logos/unityLogo.png', nivel: 'Avanzado', tamano: 70 },
-      ]
+        { nombre: 'Angular', iconoClase: 'logos/angularLogo.webp', tamano: 80 },
+        { nombre: 'TypeScript', iconoClase: 'logos/typescritptLogo.webp', tamano: 120 },
+        { nombre: 'JavaScript', iconoClase: 'logos/javascriptLogo.webp', tamano: 70 },
+        { nombre: 'HTML', iconoClase: 'logos/htmlLogo.webp', tamano: 70 },
+        { nombre: 'CSS / SCSS', iconoClase: 'logos/cssLogo.webp', tamano: 70 },
+        { nombre: 'RxJS', iconoClase: ICONO('reactivex'), tamano: 60 },
+      ],
     },
     {
-      nombre: 'Backend Web',
+      nombre: 'Backend',
       iconoClase: 'terminal',
       tecnologias: [
-        { nombre: 'Jakarta', iconoClase: 'logos/jakartaLogo.png', nivel: 'Medio', tamano: 80 },
-        { nombre: 'Spring', iconoClase: 'logos/springLogo.png', nivel: 'Avanzado', tamano: 60 },
-        { nombre: 'Springboot', iconoClase: 'logos/springbootLogo.png', nivel: 'Avanzado', tamano: 80 },
-        { nombre: 'PHP', iconoClase: 'logos/phpLogo.png', nivel: 'Medio', tamano: 80 },
-        { nombre: '.Net', iconoClase: 'logos/netLogo.png', nivel: 'Avanzado', tamano: 45 },
-        { nombre: 'C#', iconoClase: 'logos/csharpLogo.png', nivel: 'Avanzado', tamano: 80 }
-      ]
-    },
-    {
-      nombre: 'Desarrollo movil',
-      iconoClase: 'developer_mode',
-      tecnologias: [
-        { nombre: 'Android Studio', iconoClase: 'logos/androidLogo.png', nivel: 'Medio', tamano: 60 }
-      ]
-    },
-    {
-      nombre: 'Desarrollo de escritorio',
-      iconoClase: 'desktop_windows',
-      tecnologias: [
-        { nombre: 'Java', iconoClase: 'logos/javaLogo.png', nivel: 'Avanzado', tamano: 50 },
-        { nombre: 'Hibernate', iconoClase: 'logos/hibernateLogo.svg', nivel: 'Medio', tamano: 50 },
-        { nombre: 'Python', iconoClase: 'logos/pythonLogo.png', nivel: 'Medio', tamano: 70 }
-      ]
-    },
-    {
-      nombre: 'Herramientas',
-      iconoClase: 'construction',
-      tecnologias: [
-        { nombre: 'Postman', iconoClase: 'logos/postmanLogo.svg', nivel: 'Avanzado', tamano: 70 },
-        { nombre: 'Docker', iconoClase: 'logos/dockerLogo.png', nivel: 'Medio', tamano: 70 },
-        { nombre: 'Git', iconoClase: 'logos/gitLogo.png', nivel: 'Avanzado', tamano: 70 },
-        { nombre: 'Github', iconoClase: 'logos/githubLogo.png', nivel: 'Avanzado', tamano: 70 },
-        { nombre: 'Gitlab', iconoClase: 'logos/gitlabLogo.png', nivel: 'Avanzado', tamano: 60 },
-        { nombre: 'Fork', iconoClase: 'logos/forkLogo.png', nivel: 'Medio', tamano: 70 },
-        { nombre: 'Google Analitycs', iconoClase: 'logos/googleAnaliticsLogo.png', nivel: 'Medio', tamano: 50 },
-        { nombre: 'Asana', iconoClase: 'logos/asanaLogo.png', nivel: 'Avanzado', tamano: 60 },
-        { nombre: 'Bricks 2.0', iconoClase: 'logos/bricksLogo.png', nivel: 'Avanzado', tamano: 100 },
-      ]
-    },
-    {
-      nombre: 'IDEs',
-      iconoClase: 'code_blocks',
-      tecnologias: [
-        { nombre: 'Eclipse', iconoClase: 'logos/eclipseLogo.svg', nivel: 'Avanzado', tamano: 50 },
-        { nombre: 'Spyder', iconoClase: 'logos/spyderLogo.png', nivel: 'Medio', tamano: 50 },
-        { nombre: 'Visual Studio', iconoClase: 'logos/visualStudioLogo.png', nivel: 'Medio', tamano: 80 },
-        { nombre: 'Visual Studio Code', iconoClase: 'logos/vscodeLogo.png', nivel: 'Avanzado', tamano: 50 },
-        { nombre: 'WebGL', iconoClase: 'logos/webglLogo.png', nivel: 'Avanzado', tamano: 50 },
-        { nombre: 'Wordpress', iconoClase: 'logos/wordpressLogo.png', nivel: 'Medio', tamano: 50 },
-        { nombre: 'IntelliJ', iconoClase: 'logos/intellijLogo.png', nivel: 'Básico', tamano: 50 }
-      ]
+        { nombre: 'Java', iconoClase: 'logos/javaLogo.webp', tamano: 50 },
+        { nombre: 'Spring Boot', iconoClase: 'logos/springbootLogo.webp', tamano: 80 },
+        { nombre: '.NET', iconoClase: 'logos/netLogo.webp', tamano: 45 },
+        { nombre: 'C#', iconoClase: 'logos/csharpLogo.webp', tamano: 80 },
+        { nombre: 'PHP', iconoClase: 'logos/phpLogo.webp', tamano: 80 },
+        { nombre: 'Jakarta', iconoClase: 'logos/jakartaLogo.webp', tamano: 80 },
+      ],
     },
     {
       nombre: 'Bases de datos',
       iconoClase: 'dns',
       tecnologias: [
-        { nombre: 'MySQL', iconoClase: 'logos/mySQlLogo.png', nivel: 'Avanzado', tamano: 70 },
-        { nombre: 'Firebase', iconoClase: 'logos/firebaseLogo.png', nivel: 'Avanzado', tamano: 70 },
-        { nombre: 'PHPMyAdmin', iconoClase: 'logos/PhpMyAdminLogo.png', nivel: 'Medio', tamano: 50 },
-        { nombre: 'PostgreSQL', iconoClase: 'logos/postgresLogo.png', nivel: 'Avanzado', tamano: 50 }
-      ]
-    }
+        { nombre: 'MariaDB', iconoClase: ICONO('mariadb'), tamano: 60 },
+        { nombre: 'MySQL', iconoClase: 'logos/mySQlLogo.webp', tamano: 70 },
+        { nombre: 'PostgreSQL', iconoClase: 'logos/postgresLogo.webp', tamano: 50 },
+        { nombre: 'Firebase', iconoClase: 'logos/firebaseLogo.webp', tamano: 70 },
+      ],
+    },
+    {
+      nombre: '3D, escritorio y móvil',
+      iconoClase: 'view_in_ar',
+      tecnologias: [
+        { nombre: 'Three.js', iconoClase: ICONO('threedotjs'), tamano: 55 },
+        { nombre: 'Unity', iconoClase: 'logos/unityLogo.webp', tamano: 70 },
+        { nombre: 'WebGL', iconoClase: 'logos/webglLogo.webp', tamano: 50 },
+        { nombre: 'Rust', iconoClase: ICONO('rust'), tamano: 55 },
+        { nombre: 'Python', iconoClase: 'logos/pythonLogo.webp', tamano: 70 },
+        { nombre: 'Android Studio', iconoClase: 'logos/androidLogo.webp', tamano: 60 },
+      ],
+    },
+    {
+      nombre: 'Testing y APIs',
+      iconoClase: 'bug_report',
+      tecnologias: [
+        { nombre: 'Jest', iconoClase: ICONO('jest'), tamano: 55 },
+        { nombre: 'Vitest', iconoClase: ICONO('vitest'), tamano: 55 },
+        { nombre: 'JUnit', iconoClase: ICONO('junit5'), tamano: 55 },
+        { nombre: 'Postman', iconoClase: 'logos/postmanLogo.svg', tamano: 70 },
+        { nombre: 'Swagger', iconoClase: ICONO('swagger'), tamano: 55 },
+      ],
+    },
+    {
+      nombre: 'Herramientas y diseño',
+      iconoClase: 'construction',
+      tecnologias: [
+        { nombre: 'Git', iconoClase: 'logos/gitLogo.webp', tamano: 70 },
+        { nombre: 'GitHub', iconoClase: 'logos/githubLogo.webp', tamano: 70 },
+        { nombre: 'GitLab CI', iconoClase: 'logos/gitlabLogo.webp', tamano: 60 },
+        { nombre: 'Docker', iconoClase: 'logos/dockerLogo.webp', tamano: 70 },
+        { nombre: 'Figma', iconoClase: ICONO('figma'), tamano: 45 },
+        { nombre: 'WordPress', iconoClase: 'logos/wordpressLogo.webp', tamano: 50 },
+        { nombre: 'Bricks 2.0', iconoClase: 'logos/bricksLogo.webp', tamano: 100 },
+        { nombre: 'Google Analytics', iconoClase: 'logos/googleAnaliticsLogo.webp', tamano: 50 },
+        { nombre: 'Asana', iconoClase: 'logos/asanaLogo.webp', tamano: 60 },
+      ],
+    },
   ];
 
   constructor(
     private el: ElementRef,
-    @Inject(PLATFORM_ID) private platformId: object
-  ) { }
+    @Inject(PLATFORM_ID) private platformId: object,
+  ) {}
 
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -123,8 +119,8 @@ export class Tecnologies {
         },
         {
           threshold: [0.05, 0.15],
-          rootMargin: '0px'
-        }
+          rootMargin: '0px',
+        },
       );
 
       this.observer.observe(this.el.nativeElement);
@@ -144,11 +140,5 @@ export class Tecnologies {
 
   finalizarAnimacion() {
     this.isAnimating.set(false);
-  }
-
-  getBarrasNivel(nivel: string): number[] {
-    if (nivel === 'Avanzado') return [1, 2, 3];
-    if (nivel === 'Medio') return [1, 2];
-    return [1];
   }
 }

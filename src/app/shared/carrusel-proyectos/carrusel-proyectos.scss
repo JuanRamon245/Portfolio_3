@@ -336,6 +336,7 @@
 }
 
 .tarjeta-contenido { flex: 1; padding-top: 1rem; }
+
 .tarjeta-footer {
   padding-bottom: 1.5rem; 
   margin-top: 1.5rem;
@@ -520,8 +521,17 @@
   &.enlace {
     cursor: pointer;
     text-decoration: none;
-    transition: transform 0.2s;
+    padding: 0;
+    border: none;
+    font: inherit;
+    transition: transform 0.2s, opacity 0.2s;
     &:hover { transform: rotate(45deg) scale(1.1); }
+
+    &.deshabilitado {
+      opacity: 0.4;
+      cursor: not-allowed;
+      &:hover { transform: rotate(45deg); }
+    }
   }
 }
 

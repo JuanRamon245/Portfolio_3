@@ -14,67 +14,71 @@ export class History {
   public hitos = signal<HitoTimeline[]>([
     {
       id: 'step1',
-      titulo: 'Proyectos propios y Desarrollo independiente',
-      fecha: 'May. 2025 – Actualmente',
+      titulo: 'ARMAKITCHEN — Programador Junior Full-Stack',
+      fecha: 'Sep. 2026 – Nov. 2026',
       descripcion: [
-        'Diseño, desarrollo y mantengo plataformas reales de principio a fin, asumiendo todas las responsabilidades: arquitectura, front-end, back-end, despliegue y mantenimiento continuo. Entre los proyectos activos:',
-        '- Colaboración externa (JDS Puertas y Ventanas, Mallorca): Desarrollo del núcleo técnico de un configurador interactivo 3D paramétrico en Unity (C# / WebGL) enfocado a la personalización de carpintería a medida. El sistema permite modificar dimensiones, materiales y perfiles en tiempo real, conectando la interfaz visual con servicios back-end para la gestión de cotizaciones. Actualmente está en fase de desarrollo, pero su lanzamiento está previsto en Agosto 2026.',
-        '- Acortador de URLs Empresarial: Plataforma SaaS construida con Spring Boot y Angular desde cero bajo arquitectura hexagonal, operativa en producción desde hace más de 9 meses sin interrupciones.',
-        '- Plataforma Logística (Jhon Quality Delivery): Desarrollo integral de un CMS para servicios de transporte en el que diseñé la interfaz, integré una calculadora dinámica de presupuestos y un sistema modular estacional, logrando un aumento del 37% en la captación de clientes (verificado con Google Analytics).',
-        '- Catálogo Multimedia Personal: Proyecto de catálogo de títulos indexados con Firebase y Angular, utilizado como entorno de pruebas para actualizaciones continuas.',
-        'Estos proyectos me han enseñado lo que ningún curso enseña: mantener código limpio y escalable, como gestionar clientes reales y tomar decisiones técnicas con consecuencias reales en base al futuro del producto.'
-      ]
+        'Empresa de fabricación de muebles en Murcia. Tuve un papel central en el software de gestión y producción, que hoy funciona en la fábrica y con varios clientes.',
+        '- Desarrollé dos ERP completas con Angular, TypeScript, PHP y MariaDB: una de clientes en la nube y otra de fábrica en red local, sincronizadas vía API REST sobre cinco bases de datos.',
+        '- Creé un diseñador visual de informes PDF con plantillas configurables, conexión a datos, fórmulas y formato condicional.',
+        '- Dejé una base ordenada y preparada para crecer: componentes reutilizables en Angular (Signals, standalone) y estilos comunes para las dos ERP, para que cualquier actualización futura fuera sencilla.',
+        '- Co-desarrollé el configurador 3D (Three.js) con el que los clientes diseñan su cocina o habitación, y me encargué de integrarlo en las ERP.',
+        '- Desarrollé la mayor parte de la aplicación de escritorio para Windows (Rust y WebView2), además del login, las sesiones y los permisos.',
+        '- Mantuve los procesos de compilación y publicación, y propuse OpenProject y KeePass, que la empresa adoptó.',
+        'El contrato terminó por motivos de la empresa, ajenos a mi trabajo, y mi responsable me firmó una carta de recomendación.',
+      ],
     },
     {
       id: 'step2',
       titulo: 'Cartif — Desarrollador Full-Stack',
       fecha: 'Feb. 2026 – Jun. 2026',
       descripcion: [
-        'Desarrollé un módulo Kanban completo integrado en el ERP corporativo de Cartif y actualmente en uso por el equipo de desarrollo, replicando el ecosistema de gestión de GitLab para equipos internos.',
-        'El proyecto abarcó todas las fases del ciclo de vida del software:',
-        '- Análisis de requisitos con el equipo',
-        '- Modelado de bases de datos relacionales',
-        '- Lógica de negocio en el back-end con APIs .NET',
-        '- Construcción de la interfaz dinámica y responsiva con Angular.',
-        'Implementé pruebas funcionales con Jest, gestioné los flujos de integración y despliegue continuo con GitLab CI, y entregué en plazo trabajando bajo metodología Scrum con sprints reales. Una experiencia que consolidó mi capacidad para trabajar en entornos profesionales exigentes y entregar software de calidad dentro de plazos definidos.'
-      ] 
+        'Desarrollé un módulo Kanban integrado en el ERP corporativo, que replica el flujo de GitLab y que el equipo técnico sigue usando.',
+        '- Análisis de requisitos con el equipo y modelado de la base de datos relacional.',
+        '- Lógica de negocio en APIs .NET e interfaz responsive con Angular.',
+        '- Pruebas funcionales con Jest e integración y despliegue continuo con GitLab CI.',
+        'Trabajé con Scrum en sprints reales y entregué en plazo.',
+      ],
     },
     {
       id: 'step3',
       titulo: 'IES Galileo — Técnico Superior en DAW',
       fecha: 'Sep. 2025 – Jun. 2026',
       descripcion: [
-        'Ciclo Superior en Desarrollo de Aplicaciones Web, al que accedí directamente desde DAM con buenas calificaciones, ampliando mi formación hacia el ecosistema web y consolidando conocimientos en tecnologías del lado servidor y cliente.',
-        'Finalicé con una nota de 9.2. Mi TFG fue una plataforma web desarrollada en PHP, JavaScript y PostgreSQL para la visualización y búsqueda de centros de protección animal en Castilla y León, con un enfoque especial en la experiencia de usuario y la claridad de la interfaz.'
-      ]
+        'Ciclo Superior en Desarrollo de Aplicaciones Web, al que accedí directamente desde DAM para completar mi formación en el lado servidor y cliente.',
+        'Terminé con un 9,2. Mi TFG fue una plataforma web en PHP, JavaScript y PostgreSQL para buscar centros de protección animal en Castilla y León, con especial cuidado en la experiencia de usuario.',
+      ],
     },
     {
       id: 'step4',
-      titulo: 'Formación autodidacta en desarrollo web',
-      fecha: 'Ene. 2025 – Jul. 2025',
+      titulo: 'Proyectos propios y freelance',
+      fecha: 'Ene. 2025 – Ago. 2026',
       descripcion: [
-        'Tras finalizar DAM, decidí invertir ese período en cerrar el hueco entre el perfil que tenía y el perfil que quería tener. Me formé de forma intensiva en JavaScript, Spring y Spring Boot con bases de datos MySQL, construyendo mis primeros proyectos web completos del lado servidor.',
-        'Después amplié al front-end con Angular, lo que me permitió desarrollar aplicaciones full-stack reales combinando Angular y Spring Boot. Esta etapa fue la que sentó las bases del stack con el que trabajo actualmente en producción.'
-      ]
+        'Al terminar DAM me formé por mi cuenta en JavaScript, Spring Boot, MySQL y Angular, y empecé a construir proyectos reales de principio a fin: arquitectura, front-end, back-end, despliegue y mantenimiento.',
+        '- JDS Puertas y Ventanas (Mallorca, subcontratación): núcleo de un configurador 3D paramétrico en Unity (C# / WebGL) para carpintería a medida, conectado a los servicios de presupuestos.',
+        '- Acortador de URLs empresarial: Spring Boot y Angular con arquitectura hexagonal, en producción de forma estable.',
+        '- Jhon Quality Delivery: diseño de la web y calculadora de presupuestos para una empresa de transporte, con un 37 % más de captación de clientes medido con Google Analytics.',
+        '- Catálogo de series y películas con Angular y Firebase, que uso como banco de pruebas.',
+      ],
     },
     {
       id: 'step5',
       titulo: 'Serbatic — Desarrollador Back-end',
       fecha: 'Sep. 2024 – Dic. 2024',
       descripcion: [
-        'Mi primera experiencia en un entorno profesional real. Trabajé de forma individual en el desarrollo de una aplicación web con carácter de tienda, realizando pruebas de integración globales con Postman para garantizar la calidad del sistema.',
-        'Paralelamente, colaboré como desarrollador back-end en el diseño lógico y la construcción de un microservicio acortador de URLs empresarial, que consiguió reducir en un 20 % el tiempo de redirección de enlaces internos. ',
-        'Fue el primer contacto real con herramientas como IntelliJ, Docker y flujos de trabajo profesionales, y marcó el punto de partida de mi especialización en back-end.'
-      ]
+        'Mi primera experiencia profesional.',
+        '- Desarrollé yo solo una tienda web, con pruebas de integración en Postman.',
+        '- Colaboré en el diseño y desarrollo de un microservicio acortador de URLs que redujo un 20 % el tiempo de redirección de enlaces internos.',
+        'Fue mi primer contacto con IntelliJ, Docker y el trabajo en equipo, y el punto de partida de mi perfil back-end.',
+      ],
     },
     {
       id: 'step6',
       titulo: 'Instituto San Viator — Técnico Superior en DAM',
       fecha: 'Sep. 2022 – Jun. 2024',
       descripcion: [
-        'Ciclo Superior en Desarrollo de Aplicaciones Multiplataforma, donde adquirí las bases sólidas de la programación orientada a objetos y me especialicé en Java y sus principales frameworks.',
-        'A lo largo del ciclo también trabajé con Python y con desarrollo móvil nativo en Android Studio. Finalicé con una nota de 7.3 y un TFG que consistió en una aplicación móvil nativa funcional para la optimización operativa de bares y restaurantes, desarrollada en Java con Firebase como back-end en la nube.'
-      ]
+        'Ciclo Superior en Desarrollo de Aplicaciones Multiplataforma, donde aprendí programación orientada a objetos con Java, además de Python y Android nativo.',
+        'Terminé con un 7,3. Mi TFG fue una app Android de comandas para bares y restaurantes, en Java con Firebase.',
+      ],
     },
   ]);
 
@@ -88,7 +92,7 @@ export class History {
 
   constructor(
     private el: ElementRef,
-    @Inject(PLATFORM_ID) private platformId: object
+    @Inject(PLATFORM_ID) private platformId: object,
   ) {
     this.hitoVisible.set(this.hitos()[0]);
   }
@@ -111,8 +115,8 @@ export class History {
         },
         {
           threshold: [0.05, 0.15],
-          rootMargin: '0px'
-        }
+          rootMargin: '0px',
+        },
       );
 
       this.observer.observe(this.el.nativeElement);
@@ -125,13 +129,13 @@ export class History {
 
   public seleccionarHito(id: string) {
     if (this.hitoActivoId() === id) return;
-    
+
     this.hitoActivoId.set(id);
-    
+
     this.hitoVisible.set(null);
-    
+
     setTimeout(() => {
-      const hito = this.hitos().find(h => h.id === id) ?? null;
+      const hito = this.hitos().find((h) => h.id === id) ?? null;
       this.hitoVisible.set(hito);
     }, 0);
   }

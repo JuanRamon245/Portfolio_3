@@ -1,70 +1,72 @@
 <div class="contenedor-global" [class.visible]="isIntersecting()" [class.exiting]="isExiting()">
-  
+
   <div class="contenedor-superior">
     <div class="contenedor-nombre">
       <div class="nombre-wrapper">
-        <span>Tecnologías aprendidas</span>
+        <span>Tecnologías</span>
         <div class="nombre-barra"></div>
         <div class="nombre-barra-2"></div>
       </div>
     </div>
   </div>
 
-  <div class="contenedor-inferior" *ngIf="secciones.length > 0">
-    
-    <div class="panel-lateral">
-      <div class="scroll-movil-container">
-        <div class="menu-contenedor">
-          <div class="menu-item" 
-              *ngFor="let seccion of secciones; let i = index"
-              [class.activo]="seccionActiva() === i"
-              (click)="seleccionarSeccion(i)">
-            
-            <div class="indicador-activo"></div>
-            
-            <div class="icono-rombo-pequeno">
-              <span class="material-symbols-outlined">{{ seccion.iconoClase }}</span>
-            </div>
+  @if (secciones.length > 0) {
+    <div class="contenedor-inferior">
 
-            <div class="separador-vertical"></div>
+      <div class="panel-lateral">
+        <div class="scroll-movil-container">
+          <div class="menu-contenedor" role="tablist" aria-label="Categorías de tecnologías">
+            @for (seccion of secciones; track seccion.nombre; let i = $index) {
+              <button type="button"
+                  class="menu-item"
+                  role="tab"
+                  [attr.aria-selected]="seccionActiva() === i"
+                  [class.activo]="seccionActiva() === i"
+                  (click)="seleccionarSeccion(i)">
 
-            <span class="menu-texto">{{ seccion.nombre }}</span>
+                <span class="indicador-activo"></span>
+
+                <span class="icono-rombo-pequeno">
+                  <span class="material-symbols-outlined" aria-hidden="true">{{ seccion.iconoClase }}</span>
+                </span>
+
+                <span class="separador-vertical"></span>
+
+                <span class="menu-texto">{{ seccion.nombre }}</span>
+              </button>
+            }
           </div>
         </div>
       </div>
-    </div>
-  
-    <div class="panel-contenido" 
-         [class.animando]="isAnimating()"
-         (animationend)="finalizarAnimacion()">
-         
-      <div class="grid-tecnologias">
-        <div class="tech-card" *ngFor="let tech of secciones[seccionActiva()].tecnologias">
-          
-          <div class="badge-nivel-bloque">
-            <span class="badge-texto">{{ tech.nivel }}</span>
-            <div class="contenedor-barritas">
-              <div class="barrita-nivel" *ngFor="let b of getBarrasNivel(tech?.nivel || 'bajo')"></div>
-            </div>
-          </div>
-  
-          <div class="centro-rombo">
-            <div class="rombo-interior">
-              <img [src]="tech.iconoClase" 
-                   [style.width.px]="tech.tamano" 
-                   [style.height.px]="tech.tamano" 
-                   [alt]="tech.nombre" 
-                   class="tech-img" />
-            </div>
-          </div>
-  
-          <div class="tech-footer">
-            <h4>{{ tech.nombre }}</h4>
-          </div>
-          
-        </div>
+
+      <div class="panel-contenido"
+           role="tabpanel"
+           [class.animando]="isAnimating()"
+           (animationend)="finalizarAnimacion()">
+
+        <ul class="grid-tecnologias">
+          @for (tech of secciones[seccionActiva()].tecnologias; track tech.nombre) {
+            <li class="tech-card">
+              <div class="centro-rombo">
+                <div class="rombo-interior">
+                  <img [src]="tech.iconoClase"
+                       [style.width.px]="tech.tamano"
+                       [style.height.px]="tech.tamano"
+                       alt=""
+                       loading="lazy"
+                       decoding="async"
+                       class="tech-img" />
+                </div>
+              </div>
+
+              <div class="tech-footer">
+                <h3>{{ tech.nombre }}</h3>
+              </div>
+            </li>
+          }
+        </ul>
       </div>
+
     </div>
-  
-  </div>
+  }
 </div>

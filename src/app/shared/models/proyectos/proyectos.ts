@@ -1,5 +1,5 @@
-import { IconoTecnologia } from "../icono-tecnologia/icono-tecnologia";
-import { LinkTecnologia } from "../link-tecnologia/link-tecnologia";
+import { IconoTecnologia } from '../icono-tecnologia/icono-tecnologia';
+import { LinkTecnologia } from '../link-tecnologia/link-tecnologia';
 
 export class Proyectos {
   titulo: string;
@@ -7,13 +7,15 @@ export class Proyectos {
   contenido: string[];
   tecnologias: IconoTecnologia[];
   enlaces: LinkTecnologia[];
+  /** Capturas del proyecto (rutas dentro de public/) que se ven en el visor. */
+  imagenes?: string[];
 
   constructor(
     titulo: string,
     iconoPrincipal: string,
     contenido: string[],
     tecnologias: IconoTecnologia[],
-    enlaces: LinkTecnologia[]
+    enlaces: LinkTecnologia[],
   ) {
     this.titulo = titulo;
     this.iconoPrincipal = iconoPrincipal;

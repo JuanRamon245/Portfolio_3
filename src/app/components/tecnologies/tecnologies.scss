@@ -304,7 +304,18 @@
     cursor: pointer;
     transition: background-color 0.5s;
     z-index: 1;
- 
+    width: 100%;
+    border: none;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+
+    &:focus-visible {
+      outline: 3px solid #4fc3f7;
+      outline-offset: -3px;
+    }
+
     &:not(:last-child)::after {
       content: '';
       position: absolute;
@@ -398,6 +409,7 @@
 }
 
 .grid-tecnologias {
+  list-style: none;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 2.5rem;
@@ -517,7 +529,7 @@
   }
  
   .tech-footer {
-    h4 {
+    h3 {
       margin: 0;
       color: #424242;
       font-size: 1.4rem;
@@ -636,7 +648,7 @@
       }
     }
 
-    .tech-footer h4 {
+    .tech-footer h3 {
       font-size: 1.15rem;
     }
   }
@@ -675,7 +687,7 @@
       }
     }
     
-    .tech-footer h4 {
+    .tech-footer h3 {
       font-size: 1.15rem;
     }
   }
@@ -933,7 +945,7 @@
       }
     }
  
-    .tech-footer h4 { font-size: 1.1rem; padding-top: 6px; }
+    .tech-footer h3 { font-size: 1.1rem; padding-top: 6px; }
   }
 }
 
@@ -979,7 +991,7 @@
       }
     }
  
-    .tech-footer h4 { 
+    .tech-footer h3 { 
       font-size: 0.85rem;
       padding-top: 4px; 
     }
@@ -1016,7 +1028,7 @@
       }
     }
 
-    .tech-footer h4 { 
+    .tech-footer h3 { 
       font-size: 0.85rem;
       line-height: 1.15;
       padding-top: 4px; 
@@ -1045,7 +1057,7 @@
       }
     }
 
-    .tech-footer h4 { 
+    .tech-footer h3 { 
       font-size: 0.8rem; 
       padding-top: 4px;
     }

@@ -1,0 +1,71 @@
+@if (contenido(); as c) {
+  <div class="visor-fondo" (click)="cerrar()">
+    <div class="visor-panel"
+         role="dialog"
+         aria-modal="true"
+         [attr.aria-label]="c.titulo"
+         (click)="$event.stopPropagation()">
+
+      <header class="visor-cabecera">
+        <span class="visor-rombo" aria-hidden="true"></span>
+        <h2 class="visor-titulo">{{ c.titulo }}</h2>
+
+        @if (c.tipo === 'imagenes' && imagenes().length > 1) {
+          <span class="visor-contador">{{ indice() + 1 }} / {{ imagenes().length }}</span>
+        }
+
+        <div class="visor-acciones">
+          @if (c.tipo === 'pdf') {
+            <a class="visor-boton" [href]="c.url" target="_blank" rel="noopener" title="Abrir en una pestaña nueva" aria-label="Abrir en una pestaña nueva">
+              <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+            </a>
+            <a class="visor-boton" [href]="c.url" download title="Descargar" aria-label="Descargar">
+              <span class="material-symbols-outlined" aria-hidden="true">download</span>
+            </a>
+          }
+          <button #botonCerrar type="button" class="visor-boton cerrar" (click)="cerrar()" title="Cerrar (Esc)" aria-label="Cerrar">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </header>
+
+      @if (c.tipo === 'pdf') {
+        <div class="visor-cuerpo pdf">
+          <iframe [src]="pdfSeguro()" [title]="c.titulo"></iframe>
+          <p class="visor-aviso">
+            ¿No se ve el documento?
+            <a [href]="c.url" target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a>.
+          </p>
+        </div>
+      } @else {
+        <div class="visor-cuerpo imagenes" #zonaScroll data-lenis-prevent tabindex="0">
+          @if (imagenActual(); as img) {
+            <img [src]="img"
+                 [alt]="c.titulo + ' — captura ' + (indice() + 1)"
+                 (load)="esVertical($any($event.target))" />
+          }
+        </div>
+
+        @if (imagenes().length > 1) {
+          <button type="button" class="visor-flecha izq" (click)="anterior()" aria-label="Captura anterior">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </button>
+          <button type="button" class="visor-flecha der" (click)="siguiente()" aria-label="Captura siguiente">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <div class="visor-puntos">
+            @for (img of imagenes(); track img; let i = $index) {
+              <button type="button"
+                      class="visor-punto"
+                      [class.activo]="i === indice()"
+                      [attr.aria-label]="'Ver captura ' + (i + 1)"
+                      [attr.aria-current]="i === indice()"
+                      (click)="irA(i)"></button>
+            }
+          </div>
+        }
+      }
+    </div>
+  </div>
+}

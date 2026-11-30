@@ -9,12 +9,13 @@
     </div>
   </div>
 
-  <div class="contenedor-inferior" *ngIf="proyectos.length > 0">
+  @if (proyectos.length > 0) {
+  <div class="contenedor-inferior">
     <div class="carrusel-wrapper" [class.bloqueado]="efectoDireccion()">
       
-      <button class="flecha-btn izq" (click)="anterior()">
+      <button type="button" class="flecha-btn izq" (click)="anterior()" aria-label="Proyecto anterior">
         <div class="rombo-bg" [class.pulsado]="animandoIzq()">
-          <span class="material-symbols-outlined">arrow_back</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
           <div class="pulse"></div>
         </div>
         <div class="flecha-deco"></div>
@@ -55,43 +56,83 @@
                 <div class="deco-linea-der-2"></div>
                 <div class="deco-linea-izq-2"></div>
                 <div class="iconos-tech-wrapper">
-                  <div class="icono-tech tooltip-container" *ngFor="let tech of proyectos[currentIndex()].tecnologias">
-                    <img class="texto-contenido"
-                        [style.width.px]="tech.tamano"
-                        [style.height.px]="tech.tamano"
-                        [src]="tech.iconoClase"
-                        [alt]="tech.nombre" />
-                    <span class="tooltip-text">{{ tech.nombre }}</span>
-                  </div>
+                  @for (tech of proyectos[currentIndex()].tecnologias; track tech.nombre) {
+                    <div class="icono-tech tooltip-container">
+                      <img class="texto-contenido"
+                          [style.width.px]="tech.tamano"
+                          [style.height.px]="tech.tamano"
+                          [src]="tech.iconoClase"
+                          [alt]="tech.nombre"
+                          loading="lazy"
+                          decoding="async" />
+                      <span class="tooltip-text" aria-hidden="true">{{ tech.nombre }}</span>
+                    </div>
+                  }
                 </div>
               </div>
             </div>
 
             <div class="enlaces-seccion">
-              <div *ngFor="let link of proyectos[currentIndex()].enlaces" class="tooltip-container">
-                <a [href]="link.url" target="_blank" class="icono-rombo enlace">
-                  <span class="material-symbols-outlined">{{ link.iconoClase }}</span>
-                </a>
-                <span class="tooltip-text">
-                  {{ link.iconoClase === 'data_object' ? 'Ver código' : 'Visitar web' }}
+              @let proyecto = proyectos[currentIndex()];
+              @let hayCapturas = !!proyecto.imagenes?.length;
+              <div class="tooltip-container">
+                <button type="button"
+                        class="icono-rombo enlace"
+                        [class.deshabilitado]="!hayCapturas"
+                        [disabled]="!hayCapturas"
+                        [attr.aria-label]="hayCapturas ? 'Ver capturas' : 'Sin capturas disponibles'"
+                        (click)="verCapturas()">
+                  <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                </button>
+                <span class="tooltip-text" aria-hidden="true">
+                  {{ hayCapturas ? 'Ver capturas' : 'Sin capturas' }}
                 </span>
               </div>
+
+              @for (link of proyecto.enlaces; track link.url) {
+                <div class="tooltip-container">
+                  @if (link.deshabilitado) {
+                    <span class="icono-rombo enlace deshabilitado"
+                          role="link"
+                          aria-disabled="true"
+                          [attr.aria-label]="(link.iconoClase === 'data_object' ? 'Ver código' : 'Visitar web') + ' (no disponible)'">
+                      <span class="material-symbols-outlined" aria-hidden="true">{{ link.iconoClase }}</span>
+                    </span>
+                    <span class="tooltip-text" aria-hidden="true">No disponible</span>
+                  } @else {
+                    <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="icono-rombo enlace"
+                       [attr.aria-label]="link.iconoClase === 'data_object' ? 'Ver código' : 'Visitar web'">
+                      <span class="material-symbols-outlined" aria-hidden="true">{{ link.iconoClase }}</span>
+                    </a>
+                    <span class="tooltip-text" aria-hidden="true">
+                      {{ link.iconoClase === 'data_object' ? 'Ver código' : 'Visitar web' }}
+                    </span>
+                  }
+                </div>
+              }
             </div>
           </div>
         </div>
 
         <div class="paginacion-barras">
-          <div class="barra-progreso" 
-               *ngFor="let p of proyectos; let i = index" 
-               [class.activa]="i === currentIndex()"
-               (click)="irA(i)">
-          </div>
+          @for (p of proyectos; track p.titulo; let i = $index) {
+            <div class="barra-progreso"
+                 role="button"
+                 tabindex="0"
+                 [attr.aria-label]="'Ver ' + p.titulo"
+                 [attr.aria-current]="i === currentIndex()"
+                 [class.activa]="i === currentIndex()"
+                 (click)="irA(i)"
+                 (keydown.enter)="irA(i)"
+                 (keydown.space)="$event.preventDefault(); irA(i)">
+            </div>
+          }
         </div>
       </div>
 
-      <button class="flecha-btn der" (click)="siguiente()">
+      <button type="button" class="flecha-btn der" (click)="siguiente()" aria-label="Proyecto siguiente">
         <div class="rombo-bg" [class.pulsado]="animandoDer()">
-          <span class="material-symbols-outlined">arrow_forward</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
           <div class="pulse"></div>
         </div>
         <div class="flecha-deco"></div>
@@ -99,4 +140,5 @@
       
     </div>
   </div>
+  }
 </div>

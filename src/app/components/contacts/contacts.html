@@ -20,7 +20,7 @@
           <span class="card-dato">+34 611 44 68 09</span>
         </div>
         <div class="card-acciones">
-          <button class="btn-accion-cuadrado" (click)="copiarTexto('611 44 68 09')" title="Copiar Teléfono">
+          <button class="btn-accion-cuadrado" (click)="copiarTexto('611 44 68 09')" title="Copiar Teléfono" aria-label="Copiar Teléfono">
             <span class="material-symbols-outlined">content_copy</span>
           </button>
         </div>
@@ -33,10 +33,10 @@
           <span class="card-dato">juanramondeleonmartin@gmail.com</span>
         </div>
         <div class="card-acciones">
-          <button class="btn-accion-cuadrado" (click)="copiarTexto('juanramondeleonmartin@gmail.com')" title="Copiar Correo">
+          <button class="btn-accion-cuadrado" (click)="copiarTexto('juanramondeleonmartin@gmail.com')" title="Copiar Correo" aria-label="Copiar Correo">
             <span class="material-symbols-outlined">content_copy</span>
           </button>
-          <a href="https://mail.google.com/mail/?view=cm&to=juanramondeleonmartin@gmail.com" target="_blank" rel="noopener noreferrer" class="btn-accion-cuadrado" title="Enviar Mensaje">
+          <a href="https://mail.google.com/mail/?view=cm&to=juanramondeleonmartin@gmail.com" target="_blank" rel="noopener noreferrer" class="btn-accion-cuadrado" title="Enviar Mensaje" aria-label="Enviar Mensaje">
             <span class="material-symbols-outlined">send</span>
           </a>
         </div>
@@ -60,21 +60,41 @@
 
       </div>
 
+      <div class="contacto-card fila-completa">
+        <div class="card-info-izquierda">
+          <span class="card-titulo">Currículum</span>
+        </div>
+        <div class="card-acciones">
+          <button type="button" class="btn-accion-cuadrado" (click)="verPdf('pdf/CV_Juan_Ramon_de_Leon.pdf', 'Currículum')" title="Ver CV" aria-label="Ver CV">
+            <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+          </button>
+          <a href="pdf/CV_Juan_Ramon_de_Leon.pdf" download class="btn-accion-cuadrado" title="Descargar CV" aria-label="Descargar CV">
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+          </a>
+        </div>
+      </div>
+
       <div class="contacto-fila-doble">
         <div class="contacto-card card-mitad curriculum">
-          <span class="card-titulo">Currículum</span>
+          <span class="card-titulo">Recomendación ARMAKITCHEN</span>
           <div class="card-acciones">
-            <a href="pdf/CV_Juan_Ramon_de_Leon.pdf" download class="btn-accion-cuadrado" title="Descargar CV">
-              <span class="material-symbols-outlined">download</span>
+            <button type="button" class="btn-accion-cuadrado" (click)="verPdf('pdf/CartaRecomendacion-Armakitchen.pdf', 'Carta de recomendación — ARMAKITCHEN')" title="Ver carta de recomendación de ARMAKITCHEN" aria-label="Ver carta de recomendación de ARMAKITCHEN">
+              <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+            <a href="pdf/CartaRecomendacion-Armakitchen.pdf" download class="btn-accion-cuadrado" title="Descargar carta de recomendación de ARMAKITCHEN" aria-label="Descargar carta de recomendación de ARMAKITCHEN">
+              <span class="material-symbols-outlined" aria-hidden="true">download</span>
             </a>
           </div>
         </div>
 
         <div class="contacto-card card-mitad curriculum">
-          <span class="card-titulo">Carta de recomendación</span>
+          <span class="card-titulo">Recomendación Cartif</span>
           <div class="card-acciones">
-            <a href="pdf/CartaRecomendacion-Jualeo.pdf" download class="btn-accion-cuadrado" title="Descargar CV">
-              <span class="material-symbols-outlined">download</span>
+            <button type="button" class="btn-accion-cuadrado" (click)="verPdf('pdf/CartaRecomendacion-Jualeo.pdf', 'Carta de recomendación — Cartif')" title="Ver carta de recomendación de Cartif" aria-label="Ver carta de recomendación de Cartif">
+              <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+            <a href="pdf/CartaRecomendacion-Jualeo.pdf" download class="btn-accion-cuadrado" title="Descargar carta de recomendación de Cartif" aria-label="Descargar carta de recomendación de Cartif">
+              <span class="material-symbols-outlined" aria-hidden="true">download</span>
             </a>
           </div>
         </div>

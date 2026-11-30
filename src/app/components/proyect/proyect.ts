@@ -1,6 +1,50 @@
 import { Component, signal } from '@angular/core';
 import { Proyectos } from '../../shared/models/proyectos/proyectos';
-import { CarruselProyectos } from "../../shared/carrusel-proyectos/carrusel-proyectos";
+import { CarruselProyectos } from '../../shared/carrusel-proyectos/carrusel-proyectos';
+
+const ICONO = (slug: string) => `https://cdn.simpleicons.org/${slug}`;
+
+const LOGO = {
+  angular: { nombre: 'Angular', iconoClase: 'logos/angularLogo.webp', tamano: 35 },
+  typescript: { nombre: 'TypeScript', iconoClase: 'logos/typescritptLogo.webp', tamano: 75 },
+  javascript: { nombre: 'JavaScript', iconoClase: 'logos/javascriptLogo.webp', tamano: 35 },
+  html: { nombre: 'HTML', iconoClase: 'logos/htmlLogo.webp', tamano: 35 },
+  css: { nombre: 'CSS / SCSS', iconoClase: 'logos/cssLogo.webp', tamano: 35 },
+  php: { nombre: 'PHP', iconoClase: 'logos/phpLogo.webp', tamano: 35 },
+  mariadb: { nombre: 'MariaDB', iconoClase: ICONO('mariadb'), tamano: 35 },
+  threejs: { nombre: 'Three.js', iconoClase: ICONO('threedotjs'), tamano: 30 },
+  rust: { nombre: 'Rust', iconoClase: ICONO('rust'), tamano: 32 },
+  python: { nombre: 'Python', iconoClase: 'logos/pythonLogo.webp', tamano: 35 },
+  rxjs: { nombre: 'RxJS', iconoClase: ICONO('reactivex'), tamano: 32 },
+  ionic: { nombre: 'Ionic', iconoClase: ICONO('ionic'), tamano: 32 },
+  capacitor: { nombre: 'Capacitor', iconoClase: ICONO('capacitor'), tamano: 32 },
+  sqlite: { nombre: 'SQLite', iconoClase: ICONO('sqlite'), tamano: 34 },
+  vitest: { nombre: 'Vitest', iconoClase: ICONO('vitest'), tamano: 32 },
+  react: { nombre: 'React', iconoClase: ICONO('react'), tamano: 32 },
+  tauri: { nombre: 'Tauri', iconoClase: ICONO('tauri'), tamano: 32 },
+  unity: { nombre: 'Unity', iconoClase: 'logos/unityLogo.webp', tamano: 35 },
+  csharp: { nombre: 'C#', iconoClase: 'logos/csharpLogo.webp', tamano: 35 },
+  webgl: { nombre: 'WebGL', iconoClase: 'logos/webglLogo.webp', tamano: 35 },
+  net: { nombre: '.NET', iconoClase: 'logos/netLogo.webp', tamano: 35 },
+  java: { nombre: 'Java', iconoClase: 'logos/javaLogo.webp', tamano: 35 },
+  springboot: { nombre: 'Spring Boot', iconoClase: 'logos/springbootLogo.webp', tamano: 35 },
+  jakarta: { nombre: 'Jakarta', iconoClase: 'logos/jakartaLogo.webp', tamano: 35 },
+  postgres: { nombre: 'PostgreSQL', iconoClase: 'logos/postgresLogo.webp', tamano: 35 },
+  firebase: { nombre: 'Firebase', iconoClase: 'logos/firebaseLogo.webp', tamano: 35 },
+  android: { nombre: 'Android Studio', iconoClase: 'logos/androidLogo.webp', tamano: 35 },
+  docker: { nombre: 'Docker', iconoClase: 'logos/dockerLogo.webp', tamano: 35 },
+  postman: { nombre: 'Postman', iconoClase: 'logos/postmanLogo.svg', tamano: 35 },
+  github: { nombre: 'GitHub', iconoClase: 'logos/githubLogo.webp', tamano: 35 },
+  gitlab: { nombre: 'GitLab CI', iconoClase: 'logos/gitlabLogo.webp', tamano: 35 },
+  jest: { nombre: 'Jest', iconoClase: ICONO('jest'), tamano: 32 },
+  wordpress: { nombre: 'WordPress', iconoClase: 'logos/wordpressLogo.webp', tamano: 35 },
+  bricks: { nombre: 'Bricks 2.0', iconoClase: 'logos/bricksLogo.webp', tamano: 60 },
+  analytics: {
+    nombre: 'Google Analytics',
+    iconoClase: 'logos/googleAnaliticsLogo.webp',
+    tamano: 35,
+  },
+};
 
 @Component({
   selector: 'app-proyect',
@@ -12,213 +56,283 @@ import { CarruselProyectos } from "../../shared/carrusel-proyectos/carrusel-proy
 export class Proyect {
   public proyectosPrincipales = signal<Proyectos[]>([
     {
-      titulo: 'Configurador Interactivo 3D Paramétrico (JDS Puertas y Ventanas)',
+      titulo: 'ERP de Fábrica (ARMAKITCHEN)',
+      iconoPrincipal: 'factory',
+      contenido: [
+        'Aplicación interna con la que una fábrica de muebles gestiona su parte comercial, su administración y su producción. Funciona en la red local de la fábrica y se usa a diario.',
+        '- Presupuestos y pedidos: numeración automática sin duplicados, estados y flujos de aprobación, envío a valoración, devolución con cambios, conversión en pedido y papelera con recuperación.',
+        '- Producción: inventario de tableros, cantos y rollos con lectores QR, consumo de material, seguimiento de pedidos por QR, impresión de etiquetas y pantallas adaptadas a cada máquina.',
+        '- Administración: empresas y cuentas de clientes, usuarios internos, roles con permisos separados de ver, crear, editar y borrar, autorización de dispositivos y gestión de versiones.',
+        '- Diagnóstico: una sección DEBUG que comprueba las conexiones entre aplicaciones y muestra los registros de IIS y los errores de PHP, con filtros, estadísticas y detalle en JSON.',
+        '- Integración con el configurador 3D y sincronización de presupuestos con la ERP de clientes.',
+        '- Base preparada para crecer: componentes y estilos comunes para las dos ERP (tablas con filtros, orden y columnas configurables, modales, formularios con validación), para que añadir o cambiar una pantalla sea rápido y no rompa el resto.',
+        'Angular 21 con Signals en el front-end, PHP y MariaDB en el servidor. El código es privado de la empresa.',
+      ],
+      tecnologias: [LOGO.angular, LOGO.typescript, LOGO.rxjs, LOGO.css, LOGO.php, LOGO.mariadb],
+      enlaces: [],
+    },
+    {
+      titulo: 'ERP de Clientes (ARMAKITCHEN)',
+      iconoPrincipal: 'storefront',
+      contenido: [
+        'Aplicación en la nube para las empresas y profesionales que compran a la fábrica. Ya la usan varios clientes.',
+        '- Presupuestos: crear, editar, duplicar y enviar a valorar, y seguir después el pedido aprobado.',
+        '- Diseño: acceso directo al configurador 3D para diseñar la cocina dentro del presupuesto.',
+        '- Clientes finales, contactos y datos de la empresa: logotipo y avisos legales.',
+        '- Perfiles con PIN y preferencias propias para cada persona del equipo.',
+        '- Soporte con incidencias, sugerencias y archivos adjuntos, y una sección de novedades por versión.',
+        'Comparte el diseño y los componentes con la ERP de fábrica, pero sus datos y su servidor están separados.',
+      ],
+      tecnologias: [LOGO.angular, LOGO.typescript, LOGO.css, LOGO.php, LOGO.mariadb],
+      enlaces: [],
+    },
+    {
+      titulo: 'Diseñador visual de informes PDF (ARMAKITCHEN)',
+      iconoPrincipal: 'picture_as_pdf',
+      contenido: [
+        'Editor dentro de la ERP para diseñar presupuestos, pedidos y cualquier documento PDF sin programar cada informe por separado.',
+        '- Lienzo con medidas en milímetros: arrastrar, colocar y redimensionar, con cuadrícula, imán y anclas entre elementos.',
+        '- Componentes: textos, números, imágenes, líneas, códigos QR, grids y tablas dinámicas.',
+        '- Datos: elige tablas, relaciones y campos de la base de datos, con parámetros, fórmulas y campos calculados.',
+        '- Análisis: agrupaciones, filtros, acumulados, porcentajes, tablas cruzadas y subinformes.',
+        '- Reglas: formato condicional y ocultar objetos o filas según los datos.',
+        '- Inspector de propiedades organizado en Diseño, Datos, Reglas y Distribución, con autoguardado y vista previa del PDF.',
+        'Es la parte en la que más se juntan mi perfil de diseño y el de programación.',
+      ],
+      tecnologias: [LOGO.angular, LOGO.typescript, LOGO.css, LOGO.php, LOGO.mariadb],
+      enlaces: [],
+    },
+    {
+      titulo: 'Configurador 3D de cocinas (ARMAKITCHEN)',
       iconoPrincipal: 'view_in_ar',
       contenido: [
-        'Sistema interactivo en entornos web enfocado a la digitalización de catálogos industriales y personalización de elementos de carpintería a medida en tiempo real.',
-        'El proyecto se encuentra actualmente en fase de desarrollo avanzado del MVP, resolviendo la complejidad técnica de modelar restricciones físicas mediante software:',
-        '- Programación gráfica y paramétrica: Implementación de la lógica en Unity (C#) para permitir el escalado y modificación de perfiles, cristales y herrajes tridimensionales de forma dinámica sin deformar los componentes estructurales del modelo.',
-        '- Optimización para entornos Web: Configuración y compilación del entorno para su renderizado nativo en el navegador mediante WebGL, asegurando tasas de refresco fluidas y un consumo de memoria optimizado tanto en escritorio como en dispositivos móviles.',
-        '- Conexión de datos Front-to-Back: Diseño de la comunicación entre la escena 3D y los servicios API del servidor para transformar las elecciones visuales del usuario en datos estructurados listos para la tarificación de presupuestos.'
+        'Editor 3D en el navegador con el que los clientes diseñan su cocina o habitación usando los catálogos y muebles a medida de la fábrica. Lo desarrollamos en equipo.',
+        '- Muebles paramétricos con medidas, materiales PBR, acabados, puertas, cajones y herrajes.',
+        '- Encimeras y zócalos, iluminación, fotos de los muebles e historial de cambios.',
+        '- Valoración económica, despieces y mecanizados CNC generados a partir del diseño.',
+        '- Visualización en realidad virtual.',
+        'Mi parte principal fue integrarlo en las ERP: abrirlo desde un presupuesto, compartir el login, guardar las escenas y la valoración en el servidor, llevar las imágenes a los informes PDF y resolver las incidencias de esa integración.',
       ],
-      tecnologias: [
-        { nombre: 'Unity', iconoClase: 'logos/unityLogo.png', tamano: 35 },
-        { nombre: 'C#', iconoClase: 'logos/csharpLogo.png', tamano: 35 },
-        { nombre: 'WebGL', iconoClase: 'logos/webglLogo.png', tamano: 35 }
-      ],
-      enlaces: [
-        { url: 'https://www.instagram.com/jds_puertas_ventanas/', iconoClase: 'link' }
-      ]
+      tecnologias: [LOGO.threejs, LOGO.javascript, LOGO.webgl, LOGO.php, LOGO.angular],
+      enlaces: [],
     },
     {
-      titulo: 'Módulo Kanban Corporativo',
-      iconoPrincipal: 'view_kanban',
+      titulo: 'Aplicación de escritorio para Windows (ARMAKITCHEN)',
+      iconoPrincipal: 'desktop_windows',
       contenido: [
-        'Diseño y desarrollo integral de una herramienta de gestión ágil de tareas plenamente integrada en el sistema de gestión de recursos empresariales corporativo de la organización, destinada a optimizar la organización interna de los equipos de desarrollo.',
-        'El proyecto se concibió bajo una arquitectura cliente-servidor, donde asumí responsabilidades en todas las fases del ciclo de vida de la aplicación:',
-        '- Análisis pormenorizado de requisitos funcionales junto al equipo técnico y modelado completo de la estructura de bases de datos relacionales.',
-        '- Construcción de una interfaz de usuario dinámica, fluida y totalmente responsiva utilizando Angular para replicar flujos avanzados basados en plataformas de control de versiones.',
-        '- Programación del núcleo de la lógica de negocio en el back-end mediante el diseño e implementación de APIs robustas en .NET.',
-        '- Aseguramiento de la calidad mediante la cobertura de pruebas funcionales con Jest y la automatización de procesos a través de flujos de integración y despliegue continuo en GitLab CI.',
-        'Esta experiencia consolidó mi capacidad para trabajar bajo metodologías ágiles estrictas como Scrum, cumpliendo con entregas iterativas dentro de estándares de calidad profesional.'
+        'Programa nativo que abre las ERP en Windows, tanto en las oficinas como en los puestos de producción. Partí de una base de un compañero y desarrollé la mayor parte.',
+        '- Inicio de sesión automático con el usuario recordado y credenciales guardadas en Windows.',
+        '- Identificación del equipo mediante TPM.',
+        '- Abre la versión asignada a cada usuario.',
+        '- Modos para tablets y máquinas de la fábrica, con conexión a lectores QR.',
+        '- Reconexión automática, control de instancias y ventanas para el visor de realidad virtual.',
+        '- Scripts que compilan y empaquetan el ejecutable.',
       ],
-      tecnologias: [
-        { nombre: 'Angular', iconoClase: 'logos/angularLogo.png', tamano: 35 },
-        { nombre: 'TypeScript', iconoClase: 'logos/typescritptLogo.png', tamano: 75 },
-        { nombre: '.NET', iconoClase: 'logos/netLogo.png', tamano: 35 },
-        { nombre: 'C#', iconoClase: 'logos/csharpLogo.png', tamano: 35 },
-        { nombre: 'Postman', iconoClase: 'logos/postmanLogo.svg', tamano: 35 },
-        { nombre: 'PostgresSQL', iconoClase: 'logos/postgresLogo.png', tamano: 35 },
-        { nombre: 'Visual Studio Code', iconoClase: 'logos/vscodeLogo.png', tamano: 35 },
-        { nombre: 'Visual Studio', iconoClase: 'logos/visualStudioLogo.png', tamano: 35 },
-        { nombre: 'GitLab CI', iconoClase: 'logos/gitlabLogo.png', tamano: 35 }
-      ],
-      enlaces: []
+      tecnologias: [LOGO.rust, LOGO.python],
+      enlaces: [],
     },
     {
-      titulo: 'Acortador de URLs Empresarial',
+      titulo: 'Acceso, seguridad y sincronización (ARMAKITCHEN)',
+      iconoPrincipal: 'shield_lock',
+      contenido: [
+        'Servicios compartidos por todas las aplicaciones para el login, las sesiones y el intercambio de datos entre la fábrica y la nube. Hice la mayor parte de la autenticación.',
+        '- Login con bloqueo tras intentos fallidos, sesiones simultáneas identificadas y revocación de sesiones y dispositivos.',
+        '- Autorización de equipos con TPM, retos y firmas.',
+        '- Protección CSRF, permisos validados en el servidor y recuperación de conexiones caídas.',
+        '- API REST sobre HTTPS para sincronizar presupuestos, escenas 3D y valoraciones entre las dos ERP.',
+        '- Envío de archivos grandes por bloques, con comprobación SHA-256, reanudación si se corta y protección contra operaciones duplicadas.',
+      ],
+      tecnologias: [LOGO.php, LOGO.mariadb],
+      enlaces: [],
+    },
+    {
+      titulo: 'Mi Semana — App de comidas, recetas y compra',
+      iconoPrincipal: 'restaurant_menu',
+      imagenes: [
+        'proyectos/misemana-1.webp',
+        'proyectos/misemana-2.webp',
+        'proyectos/misemana-3.webp',
+        'proyectos/misemana-4.webp',
+      ],
+      contenido: [
+        'App para Android e iPhone que planifica las comidas de la semana, guarda recetas y prepara la lista de la compra. Funciona sin conexión y los datos se quedan solo en el teléfono: sin cuentas ni servidores.',
+        '- Semana: tabla de días y comidas con columnas configurables; al planificar, genera la lista de la compra sin duplicar productos.',
+        '- Recetas: buscador, categorías, ingredientes enlazados a los productos, pasos y un "Modo Hacer" para cocinar paso a paso.',
+        '- Compra: secciones ordenables, filtro por supermercado, cantidades, fotos de la galería o buscadas en Wikimedia, y marcar como comprado.',
+        '- Compartir recetas y productos entre móviles por QR en la red local, con el paquete cifrado, o con un archivo.',
+        '- Ajustes: tema claro u oscuro, 10 paletas, 4 tipografías, copias de seguridad y un tutorial guiado.',
+        'Ionic, Angular 21 y Capacitor con SQLite nativo. 148 pruebas unitarias con Vitest y pruebas E2E en emulador Android.',
+      ],
+      tecnologias: [
+        LOGO.ionic,
+        LOGO.angular,
+        LOGO.typescript,
+        LOGO.capacitor,
+        LOGO.sqlite,
+        LOGO.vitest,
+      ],
+      enlaces: [],
+    },
+    {
+      titulo: 'Acortador de URLs empresarial',
       iconoPrincipal: 'link',
+      imagenes: ['proyectos/acortador-1.webp', 'proyectos/acortador-2.webp'],
       contenido: [
-        'Aplicación full-stack avanzada diseñada para la generación, control y analítica de enlaces acortados orientada al ámbito corporativo, proporcionando un entorno seguro para la gestión de activos digitales.',
-        'El sistema destaca por su solidez estructural y su enfoque en las buenas prácticas de desarrollo:',
-        '- Arquitectura de back-end basada en un patrón hexagonal desarrollado con Spring Boot, logrando un desacoplamiento total de la lógica de negocio respecto a las dependencias de infraestructura.',
-        '- Creación de un panel de administración interactivo utilizando Angular, que permite un control exhaustivo del historial de enlaces, edición de rutas en caliente y flujos de recuperación segura de cuentas.',
-        '- Implementación de módulos de autenticación y seguridad nativos para proteger la integridad del panel de usuario.',
-        'La plataforma se encuentra desplegada de manera estable en un entorno de producción real, gestionando flujos de redirección continuos de forma diaria y demostrando una alta disponibilidad del servicio sin interrupciones.'
+        'Aplicación full-stack para crear, gestionar y medir enlaces cortos, en producción de forma estable.',
+        '- Back-end en Spring Boot con arquitectura hexagonal, con la lógica de negocio separada de la infraestructura.',
+        '- Panel de administración en Angular: historial de enlaces, edición de rutas y recuperación de cuenta.',
+        '- Autenticación propia para proteger el panel de cada usuario.',
       ],
       tecnologias: [
-        { nombre: 'Spring Boot', iconoClase: 'logos/springbootLogo.png', tamano: 35 },
-        { nombre: 'Java', iconoClase: 'logos/javaLogo.png', tamano: 35 },
-        { nombre: 'Angular', iconoClase: 'logos/angularLogo.png', tamano: 35 },
-        { nombre: 'TypeScript', iconoClase: 'logos/typescritptLogo.png', tamano: 75 },
-        { nombre: 'Visual Studio Code', iconoClase: 'logos/vscodeLogo.png', tamano: 35 },
-        { nombre: 'Github', iconoClase: 'logos/githubLogo.png', tamano: 35 },
-        { nombre: 'Firebase', iconoClase: 'logos/firebaseLogo.png', tamano: 35 }
+        LOGO.springboot,
+        LOGO.java,
+        LOGO.angular,
+        LOGO.typescript,
+        LOGO.firebase,
+        LOGO.github,
       ],
       enlaces: [
         { url: 'https://github.com/JuanRamon245/AcortadorURLOnline', iconoClase: 'data_object' },
-        { url: 'https://juanramon245.github.io/AcortadorURLOnline/#', iconoClase: 'link' }
-      ]
+        { url: 'https://juanramon245.github.io/AcortadorURLOnline/#', iconoClase: 'link' },
+      ],
     },
     {
-      titulo: 'Jhon Cuality Delivery — Plataforma Logística',
+      titulo: 'Jhon Quality Delivery — Plataforma logística',
       iconoPrincipal: 'local_shipping',
+      imagenes: ['proyectos/jhon-1.webp'],
       contenido: [
-        'Plataforma web modular estructurada como un sistema de gestión de contenidos y servicios de transporte, enfocada en la digitalización completa de operaciones logísticas de entrega en el ámbito insular.',
-        'Mi participación se centró en liderar el diseño técnico y el desarrollo evolutivo del sistema, garantizando la escalabilidad y la adaptabilidad de la interfaz a las necesidades del negocio:',
-        '- Diseño y maquetación responsiva de la arquitectura visual de la aplicación, construyendo componentes transversales y páginas específicas para la exposición clara del catálogo de servicios logísticos.',
-        '- Desarrollo e integración de una calculadora inteligente de presupuestos dinámicos que evalúa las necesidades del cliente en tiempo real antes de la contratación del servicio.',
-        '- Implementación de un sistema modular estacional que permite adaptar las capacidades de la plataforma según los picos de demanda del sector transporte.',
-        '- Responsable del mantenimiento continuo y la implementación de actualizaciones iterativas en el entorno de producción, incluyendo la reciente tematización visual festiva para la campaña navideña y la planificación técnica de la próxima actualización mayor orientada a la temporada estival.',
-        'El diseño centrado en la usabilidad e interfaz dinámica ha permitido, según herramientas de analítica digital, un incremento significativo y sostenido en la conversión e interés de nuevos clientes potenciales.'
+        'Web de una empresa de transporte en Mallorca, que diseñé y mantengo.',
+        '- Diseño responsive de toda la web y del catálogo de servicios.',
+        '- Calculadora de presupuestos que el cliente usa antes de contratar.',
+        '- Secciones por temporada que se adaptan a los picos de demanda.',
+        'Resultado: un 37 % más de captación de clientes, medido con Google Analytics.',
       ],
-      tecnologias: [
-        { nombre: 'WordPress', iconoClase: 'logos/wordpressLogo.png', tamano: 35 },
-        { nombre: 'Bricks 2.0', iconoClase: 'logos/bricksLogo.png', tamano: 60 },
-        { nombre: 'Google Analytics', iconoClase: 'logos/googleAnaliticsLogo.png', tamano: 35 },
-        { nombre: 'Asana', iconoClase: 'logos/asanaLogo.png', tamano: 45 }
-      ],
-      enlaces: [
-        { url: 'https://transportesdelivery.com', iconoClase: 'link' }
-      ]
+      tecnologias: [LOGO.wordpress, LOGO.bricks, LOGO.analytics],
+      enlaces: [{ url: 'https://transportesdelivery.com', iconoClase: 'link' }],
     },
   ]);
 
   public proyectosSecundarios = signal<Proyectos[]>([
     {
-      titulo: 'Sistema de Gestión de Comandas para Hostelería',
-      iconoPrincipal: 'restaurant',
+      titulo: 'Configurador 3D paramétrico (JDS Puertas y Ventanas)',
+      iconoPrincipal: 'door_front',
       contenido: [
-        'Aplicación móvil nativa diseñada específicamente para la optimización operativa de flujos de trabajo internos y la gestión de pedidos en establecimientos del sector de la restauración.',
-        'El núcleo del proyecto se desarrolló buscando la máxima fluidez de comunicación entre el personal de sala y cocina:',
-        '- Construcción del software para dispositivos móviles en un entorno de desarrollo nativo utilizando principios avanzados de programación orientada a objetos con Java.',
-        '- Integración de un back-end basado en servicios en la nube con Firebase para la sincronización y persistencia de la información en tiempo real.',
-        '- Modelado de una interfaz reactiva que permite organizar, enviar y visualizar las comandas al instante, actualizando los estados del pedido para todos los trabajadores conectados.',
-        'La solución elimina la dependencia de procesos en papel y mitiga drásticamente los errores manuales de coordinación en cocina, agilizando el ritmo de servicio del local.'
+        'Configurador web para personalizar puertas y ventanas a medida en tiempo real, hecho como subcontratación.',
+        '- Lógica paramétrica en Unity (C#): perfiles, cristales y herrajes que se redimensionan sin deformar la estructura.',
+        '- Compilación a WebGL optimizada para que funcione fluido en escritorio y móvil.',
+        '- Conexión con los servicios de presupuestos: lo que el usuario elige en 3D se convierte en datos listos para tarificar.',
       ],
-     tecnologias: [
-        { nombre: 'Android Studio', iconoClase: 'logos/androidLogo.png', tamano: 35 },
-        { nombre: 'Java', iconoClase: 'logos/javaLogo.png', tamano: 35 },
-        { nombre: 'Github', iconoClase: 'logos/githubLogo.png', tamano: 35 },
-        { nombre: 'Firebase', iconoClase: 'logos/firebaseLogo.png', tamano: 35 }
-      ],
-      enlaces: [
-        { url: 'https://github.com/JuanRamon245/Cocinegocios', iconoClase: 'data_object' }
-      ]
+      tecnologias: [LOGO.unity, LOGO.csharp, LOGO.webgl],
+      enlaces: [{ url: 'https://www.instagram.com/jds_puertas_ventanas/', iconoClase: 'link' }],
     },
     {
-      titulo: 'Microservicio Acortador de Enlaces Corporativos',
-      iconoPrincipal: 'api',
+      titulo: 'GameVault — Biblioteca de videojuegos',
+      iconoPrincipal: 'sports_esports',
+      imagenes: [
+        'proyectos/gamevault-1.webp',
+        'proyectos/gamevault-2.webp',
+        'proyectos/gamevault-3.webp',
+        'proyectos/gamevault-4.webp',
+        'proyectos/gamevault-5.webp',
+      ],
       contenido: [
-        'Colaboración técnica enfocada en el diseño lógico y la construcción de un componente modular para el ecosistema tecnológico interno de una gran infraestructura empresarial.',
-        'El desarrollo se enfocó en proveer un servicio de alto rendimiento y consumo ligero:',
-        '- Diseño e implementación de la arquitectura del microservicio especializado en la gestión y redirección inmediata de enlaces corporativos.',
-        '- Modelado de estructuras de datos optimizadas para reducir de forma notable el tiempo de latencia en las consultas de rutas internas.',
-        'Este proyecto supuso un contacto directo con entornos de desarrollo profesionales complejos, el uso de herramientas de contenedorización de servicios y flujos de trabajo distribuidos.'
+        'App de escritorio y móvil para llevar el control de mis juegos: qué tengo y dónde, a qué estoy jugando y qué he terminado, y cuántas veces. Funciona sin conexión.',
+        '- Bibliotecas por plataforma, nativas o emuladas, que se activan, renombran y ordenan desde Ajustes.',
+        '- Ficha de cada juego con su soporte en 3D (disco o cartucho) e historial de partidas: empezar, terminar y volver a pasar.',
+        '- Añadir juegos buscando sus datos o a mano, editando todos los campos.',
+        '- Transferir la biblioteca entre PC y móvil escaneando un QR, por red local cifrada, o con un archivo.',
+        '- Estética tipo collage con tres colores a elegir y opción de reducir el movimiento.',
+        'Tauri 2 con React, TypeScript y SQLite. Las capturas son del prototipo, con juegos de ejemplo.',
+      ],
+      tecnologias: [LOGO.tauri, LOGO.react, LOGO.typescript, LOGO.rust, LOGO.sqlite, LOGO.vitest],
+      enlaces: [],
+    },
+    {
+      titulo: 'Módulo Kanban corporativo (Cartif)',
+      iconoPrincipal: 'view_kanban',
+      contenido: [
+        'Tablero Kanban dentro del ERP de Cartif que replica el flujo de GitLab. Lo usa el equipo técnico.',
+        '- Requisitos con el equipo y modelado de la base de datos relacional.',
+        '- APIs en .NET e interfaz en Angular.',
+        '- Pruebas con Jest y despliegue continuo con GitLab CI, trabajando con Scrum.',
       ],
       tecnologias: [
-        { nombre: 'Java', iconoClase: 'logos/javaLogo.png', tamano: 35 },
-        { nombre: 'Jakarta', iconoClase: 'logos/jakartaLogo.png', tamano: 35 },
-        { nombre: 'Docker', iconoClase: 'logos/dockerLogo.png', tamano: 35 },
-        { nombre: 'PhpMyAdmin', iconoClase: 'logos/PhpMyAdminLogo.png', tamano: 35 },
-        { nombre: 'Fork', iconoClase: 'logos/forkLogo.png', tamano: 35 },
-        { nombre: 'Github', iconoClase: 'logos/githubLogo.png', tamano: 35 },
-        { nombre: 'IntelliJ', iconoClase: 'logos/intellijLogo.png', tamano: 35 },
-        { nombre: 'Postman', iconoClase: 'logos/postmanLogo.svg', tamano: 35 }
+        LOGO.angular,
+        LOGO.typescript,
+        LOGO.net,
+        LOGO.csharp,
+        LOGO.postgres,
+        LOGO.jest,
+        LOGO.gitlab,
       ],
-      enlaces: []
+      enlaces: [],
     },
     {
-      titulo: 'Plataforma de Comercio Electrónico',
-      iconoPrincipal: 'shopping_cart',
-      contenido: [
-        'Desarrollo individual de una aplicación web de tienda online que abarca desde la construcción estructural en el servidor hasta la maquetación de la experiencia del cliente.',
-        'El sistema resuelve el ciclo completo de una transacción comercial digital:',
-        '- Implementación de lógica back-end para soportar funciones dinámicas de catálogo de productos, persistencia de elementos en el carrito de compras y gestión del ciclo de vida de los pedidos.',
-        '- Integración de flujos de procesamiento básico para la simulación de pasarelas de pago y validación de transacciones.',
-        '- Creación y ejecución de un plan exhaustivo de pruebas de integración global mediante herramientas de testeo de APIs como Postman, garantizando la consistencia de los datos en cada etapa del proceso.',
-        'El resultado final unifica una interfaz limpia con una arquitectura interna estable y preparada para manejar operaciones comerciales concurrentes.'
-      ],
-      tecnologias: [
-        { nombre: 'Java', iconoClase: 'logos/javaLogo.png', tamano: 35 },
-        { nombre: 'Jakarta', iconoClase: 'logos/jakartaLogo.png', tamano: 35 },
-        { nombre: 'Docker', iconoClase: 'logos/dockerLogo.png', tamano: 35 },
-        { nombre: 'PhpMyAdmin', iconoClase: 'logos/PhpMyAdminLogo.png', tamano: 35 },
-        { nombre: 'Fork', iconoClase: 'logos/forkLogo.png', tamano: 35 },
-        { nombre: 'Github', iconoClase: 'logos/githubLogo.png', tamano: 35 },
-        { nombre: 'IntelliJ', iconoClase: 'logos/intellijLogo.png', tamano: 35 },
-        { nombre: 'Postman', iconoClase: 'logos/postmanLogo.svg', tamano: 35 }
-      ],
-      enlaces: []
-    },
-    {
-      titulo: 'Biblioteca de Gestión de Contenidos Multimedia',
+      titulo: 'Biblioteca de series y películas',
       iconoPrincipal: 'movie',
       contenido: [
-        'Aplicación web concebida como un catálogo personalizado y biblioteca privada en la nube para el seguimiento, organización y clasificación de colecciones de series y películas.',
-        'La arquitectura actual se encuentra en un proceso de evolución técnica enfocado en la escalabilidad y la interacción social:',
-        '- Desarrollo inicial combinando el framework Angular para una experiencia de usuario interactiva junto con almacenamiento y bases de datos en tiempo real mediante Firebase.',
-        '- Refactorización modular en desarrollo para transformar la plataforma en un ecosistema multiusuario abierto.',
-        '- Implementación de un sistema de autenticación extendido y gestión de roles que permitirá a los nuevos usuarios iniciar sesión de forma independiente, crear comunidades privadas, gestionar grupos y estructurar sus propias listas compartidas de contenido.',
-        'Este proyecto actúa como mi laboratorio personal para la experimentación con nuevas características de diseño de interfaces y patrones de sincronización reactiva de datos.'
+        'Catálogo personal en la nube para organizar las series y películas que veo. Es mi banco de pruebas para ideas de interfaz.',
+        '- Angular con Firebase como base de datos en tiempo real.',
+        '- Búsqueda, filtros por género y estado de lo visto en cada título.',
+        '- En desarrollo: versión multiusuario con grupos y listas compartidas.',
       ],
-      tecnologias: [
-        { nombre: 'Angular', iconoClase: 'logos/angularLogo.png', tamano: 35 },
-        { nombre: 'TypeScript', iconoClase: 'logos/typescritptLogo.png', tamano: 75 },
-        { nombre: 'Visual Studio Code', iconoClase: 'logos/vscodeLogo.png', tamano: 35 },
-        { nombre: 'Github', iconoClase: 'logos/githubLogo.png', tamano: 35 },
-        { nombre: 'Firebase', iconoClase: 'logos/firebaseLogo.png', tamano: 35 },
-
-      ],
+      tecnologias: [LOGO.angular, LOGO.typescript, LOGO.firebase, LOGO.github],
       enlaces: [
         { url: 'https://github.com/JuanRamon245/PeliculasYSeries', iconoClase: 'data_object' },
-        { url: 'https://juanramon245.github.io/PeliculasYSeries/', iconoClase: 'link' }
-      ]
+        {
+          url: 'https://juanramon245.github.io/PeliculasYSeries/',
+          iconoClase: 'link',
+          deshabilitado: true,
+        },
+      ],
     },
     {
-      titulo: 'Plataforma de Búsqueda de Centros de Protección Animal',
+      titulo: 'Buscador de centros de protección animal (TFG DAW)',
       iconoPrincipal: 'pets',
       contenido: [
-        'Plataforma web con un fuerte enfoque social desarrollada con el propósito de centralizar la visualización, localización y búsqueda de refugios de fauna y centros de protección animal dentro del ámbito autonómico.',
-        'Durante la ejecución del proyecto me encargué de vertebrar toda la solución tecnológica:',
-        '- Estructuración del back-end y desarrollo de la lógica del servidor utilizando lenguajes de programación del lado del servidor acoplados a una base de datos relacional PostgreSQL.',
-        '- Diseño riguroso de la interfaz enfocado en los estándares de accesibilidad y diseño de experiencia de usuario, asegurando que la navegación fuera intuitiva para cualquier tipo de ciudadano.',
-        '- Creación de sistemas de filtrado avanzados para optimizar la localización geográfica de los centros de acogida.',
-        'El proyecto culminó con una calificación sobresaliente, destacando especialmente por la claridad de su arquitectura visual y su facilidad de uso para fomentar los procesos de adopción responsable.'
+        'Plataforma para encontrar refugios y centros de protección animal en Castilla y León. Fue mi proyecto final de DAW.',
+        '- Back-end en PHP con base de datos PostgreSQL.',
+        '- Filtros por ubicación para encontrar el centro más cercano.',
+        '- Interfaz pensada para que cualquier persona la use sin ayuda.',
       ],
-      tecnologias: [
-        { nombre: 'PHP', iconoClase: 'logos/phpLogo.png', tamano: 35 },
-        { nombre: 'HTML', iconoClase: 'logos/htmlLogo.png', tamano: 35 },
-        { nombre: 'CSS', iconoClase: 'logos/cssLogo.png', tamano: 35 },
-        { nombre: 'JavaScript', iconoClase: 'logos/javascriptLogo.png', tamano: 35 },
-        { nombre: 'PostgreSQL', iconoClase: 'logos/postgresLogo.png', tamano: 35 },
-        { nombre: 'Github', iconoClase: 'logos/githubLogo.png', tamano: 35 },
-        { nombre: 'Postman', iconoClase: 'logos/postmanLogo.svg', tamano: 35 },
-        { nombre: 'Visual Studio Code', iconoClase: 'logos/vscodeLogo.png', tamano: 35 },
+      tecnologias: [LOGO.php, LOGO.javascript, LOGO.html, LOGO.css, LOGO.postgres, LOGO.postman],
+      enlaces: [],
+    },
+    {
+      titulo: 'App de comandas para hostelería (TFG DAM)',
+      iconoPrincipal: 'restaurant',
+      contenido: [
+        'App Android para que sala y cocina compartan los pedidos al instante, sin papel.',
+        '- Desarrollo nativo en Java.',
+        '- Firebase para sincronizar las comandas en tiempo real entre dispositivos.',
+        '- Estados del pedido visibles para todo el personal conectado.',
       ],
-      enlaces: [
-        { url: 'https://github.com/...', iconoClase: 'data_object' }
-      ]
+      tecnologias: [LOGO.android, LOGO.java, LOGO.firebase, LOGO.github],
+      enlaces: [{ url: 'https://github.com/JuanRamon245/Cocinegocios', iconoClase: 'data_object' }],
+    },
+    {
+      titulo: 'Microservicio acortador de enlaces (Serbatic)',
+      iconoPrincipal: 'api',
+      contenido: [
+        'Microservicio para redirigir enlaces internos de una empresa, en el que colaboré como back-end.',
+        '- Diseño de la arquitectura y del modelo de datos.',
+        '- Redujo un 20 % el tiempo de redirección.',
+        '- Servicios en contenedores con Docker.',
+      ],
+      tecnologias: [LOGO.java, LOGO.jakarta, LOGO.docker, LOGO.postman],
+      enlaces: [],
+    },
+    {
+      titulo: 'Tienda online (Serbatic)',
+      iconoPrincipal: 'shopping_cart',
+      contenido: [
+        'Tienda web que desarrollé yo solo, del servidor a la interfaz.',
+        '- Catálogo, carrito y gestión de pedidos.',
+        '- Simulación de pasarela de pago.',
+        '- Plan de pruebas de integración con Postman.',
+      ],
+      tecnologias: [LOGO.java, LOGO.jakarta, LOGO.docker, LOGO.postman],
+      enlaces: [],
     },
   ]);
 }
