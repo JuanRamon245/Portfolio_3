@@ -6,8 +6,8 @@
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  background-color: rgba(30, 30, 30, 0.72);
-  backdrop-filter: blur(3px);
+  /* Sin backdrop-filter: desenfocar toda la página en cada fotograma era lo que más pesaba. */
+  background-color: rgba(30, 30, 30, 0.8);
   animation: aparecer 0.2s ease-out both;
 }
 
@@ -104,11 +104,19 @@
     display: flex;
     flex-direction: column;
 
+    position: relative;
+
     iframe {
       flex: 1;
       width: 100%;
       border: none;
       background-color: #e9e9e9;
+
+      &.oculto {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+      }
     }
   }
 
@@ -140,6 +148,29 @@
       }
     }
   }
+}
+
+.visor-cargando {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  color: #424242;
+}
+
+.visor-cargando-rombo {
+  width: 14px;
+  height: 14px;
+  background-color: #4fc3f7;
+  transform: rotate(45deg);
+  animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(405deg); }
 }
 
 .visor-aviso {

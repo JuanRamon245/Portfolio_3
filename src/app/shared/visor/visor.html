@@ -31,7 +31,18 @@
 
       @if (c.tipo === 'pdf') {
         <div class="visor-cuerpo pdf">
-          <iframe [src]="pdfSeguro()" [title]="c.titulo"></iframe>
+          @if (!pdfCargado()) {
+            <div class="visor-cargando" role="status">
+              <span class="visor-cargando-rombo" aria-hidden="true"></span>
+              Cargando documento…
+            </div>
+          }
+          @if (montarPdf()) {
+            <iframe [src]="pdfSeguro()"
+                    [title]="c.titulo"
+                    [class.oculto]="!pdfCargado()"
+                    (load)="pdfCargado.set(true)"></iframe>
+          }
           <p class="visor-aviso">
             ¿No se ve el documento?
             <a [href]="c.url" target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a>.

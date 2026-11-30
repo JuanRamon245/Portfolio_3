@@ -43,6 +43,12 @@ body {
   background-size: 160px 80px;
 }
 
+/* Con el visor abierto, la página de fondo no se ve: se pausan sus animaciones para no gastar GPU. */
+body.visor-abierto main *,
+body.visor-abierto app-navbar * {
+  animation-play-state: paused !important;
+}
+
 a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible {

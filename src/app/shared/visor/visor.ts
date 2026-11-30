@@ -46,12 +46,30 @@ export class Visor {
 
   readonly imagenActual = computed(() => this.imagenes()[this.indice()] ?? null);
 
+  /**
+   * El lector de PDF del navegador es pesado de arrancar. Se monta el iframe cuando ya ha
+   * terminado la animación de apertura, para que no compitan y no haya tirones.
+   */
+  readonly montarPdf = signal(false);
+  readonly pdfCargado = signal(false);
+  private temporizadorPdf: ReturnType<typeof setTimeout> | null = null;
+
   constructor() {
     effect(() => {
-      const abierto = this.contenido() !== null;
+      const c = this.contenido();
+      const abierto = c !== null;
       if (!this.esNavegador) return;
 
       document.body.style.overflow = abierto ? 'hidden' : '';
+      // Pausa las animaciones de la página mientras el visor tapa todo.
+      document.body.classList.toggle('visor-abierto', abierto);
+
+      if (this.temporizadorPdf) clearTimeout(this.temporizadorPdf);
+      this.montarPdf.set(false);
+      this.pdfCargado.set(false);
+      if (c?.tipo === 'pdf') {
+        this.temporizadorPdf = setTimeout(() => this.montarPdf.set(true), 280);
+      }
 
       if (abierto) {
         this.focoPrevio = document.activeElement as HTMLElement | null;
