@@ -214,6 +214,25 @@ export class Proyect {
 
   public proyectosSecundarios = signal<Proyectos[]>([
     {
+      titulo: 'Lienzo Studio — Landing de estudio de diseño web',
+      iconoPrincipal: 'architecture',
+      imagenes: ['proyectos/lienzo-1.webp', 'proyectos/lienzo-2.webp'],
+      contenido: [
+        'Concepto de estudio de diseño web que he diseñado y desarrollado de cero para trabajar mi lado visual: una landing de una página que presenta servicios, precios y trabajos.',
+        '- Estética propia de plano técnico: cotas, cuadrículas y bocetos de pantallas que acompañan cada sección.',
+        '- Servicios y paquetes con precios orientativos, método de trabajo en 4 pasos y opiniones sacadas de cartas de recomendación reales.',
+        '- Trabajos en ventana modal con carrusel de capturas de escritorio y móvil.',
+        '- Formulario de presupuesto validado que abre el correo con el mensaje ya escrito, y textos legales en modales.',
+        '- Adaptada a móvil, con animaciones de entrada al hacer scroll y ventanas que se cierran con Escape.',
+        'Angular 21 con componentes standalone y Signals, y todo el contenido en un único servicio para cambiar textos sin tocar el diseño.',
+      ],
+      tecnologias: [LOGO.angular, LOGO.typescript, LOGO.html, LOGO.css],
+      enlaces: [
+        { url: 'https://github.com/JuanRamon245/Lienzo-Studio', iconoClase: 'data_object' },
+        { url: 'https://juanramon245.github.io/Lienzo-Studio/', iconoClase: 'link' },
+      ],
+    },
+    {
       titulo: 'Configurador 3D paramétrico (JDS Puertas y Ventanas)',
       iconoPrincipal: 'door_front',
       contenido: [
